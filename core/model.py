@@ -58,9 +58,11 @@ def build_model(num_classes,
         layers.Input(shape=(sequence_length, features_per_frame)),
         # Missing-hand frames are all zeros; Masking lets the LSTM skip them.
         layers.Masking(mask_value=0.0),
-        layers.LSTM(64, return_sequences=True),
+        # use_cudnn=False: missing-hand frames can be zero anywhere in a
+        # sequence, producing non-right-padded masks that cuDNN rejects.
+        layers.LSTM(64, return_sequences=True, use_cudnn=False),
         layers.Dropout(0.3),
-        layers.LSTM(32),
+        layers.LSTM(32, use_cudnn=False),
         layers.Dropout(0.3),
         layers.Dense(32, activation='relu'),
         layers.Dense(num_classes, activation='softmax'),
