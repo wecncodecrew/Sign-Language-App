@@ -1,0 +1,22 @@
+# Core ML / vision stack.
+#
+# The binding constraint is protobuf:
+#   - mediapipe requires  protobuf <5
+#   - tensorflow 2.20+    requires protobuf >=5.28
+# These are mutually exclusive, so TensorFlow is pinned to the 2.16 line
+# (protobuf 4.x compatible) so it can coexist with mediapipe. protobuf is
+# pinned explicitly so the environment can't drift into the broken state again.
+#
+# Training runs on Google Colab; only model *weights* are loaded locally
+# (see core/model.py + core/predictor.py), so the local TensorFlow version
+# does NOT need to match Colab's.
+
+numpy==1.26.4
+protobuf>=4.25.3,<5
+opencv-python==4.10.0.84
+mediapipe==0.10.21
+tensorflow-cpu==2.16.2
+matplotlib==3.10.8
+
+#python -m pip install --upgrade pip
+#pip install -r requirements.txt
