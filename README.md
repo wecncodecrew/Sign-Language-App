@@ -7,6 +7,7 @@ Real-time sign language recognition from a webcam. Hand landmarks are detected w
   <img alt="TensorFlow" src="https://img.shields.io/badge/TensorFlow-2.16-FF6F00?logo=tensorflow&logoColor=white">
   <img alt="MediaPipe" src="https://img.shields.io/badge/MediaPipe-0.10-00897B?logo=google&logoColor=white">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey">
+  <img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-green">
 </p>
 
 ---
@@ -174,4 +175,4 @@ Issues and pull requests are welcome. If you change `normalize_hand_landmarks()`
 
 ## License
 
-No license has been specified yet. Add a `LICENSE` file before distributing this project publicly.
+Licensed under the **Apache License 2.0** — see the [LICENSE](LICENSE) file for details.
